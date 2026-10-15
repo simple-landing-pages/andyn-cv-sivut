@@ -4,61 +4,47 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a single-page CV/landing page for Andreas Lang, a Junior QA Engineer graduating from Metropolia in January 2026. The site is built as a static HTML page with inline CSS and is designed to be QR-code friendly (minimal scrolling, mobile-first, quick to scan).
+Single-page CV/landing page for Andreas Lang, an IT support specialist (IT-tukiasiantuntija) seeking a Service Desk / Helpdesk role in Helsinki. Built as a static HTML file, no build step required.
 
 ## Architecture
 
-- **Single HTML file**: `index.html` contains all markup, styles, and structure
-- **No build process**: Pure HTML/CSS, no dependencies or compilation needed
-- **Inline CSS**: All styles are embedded in the `<style>` tag within the HTML
-- **External dependency**: Font Awesome 6.4.0 CDN for icons (LinkedIn, GitHub, email, phone, etc.)
+- **Single file**: `index.html` — all markup, styles, and structure
+- **No build process**: Pure HTML/CSS, open directly in browser (`file://`)
+- **Assets**: `Kuvat/Andy_Pikku.jpg` — circular profile photo in the hero section
+- **External dependency**: Font Awesome 6.4.0 CDN for icons
 
-## Key Design Principles
+## Page Structure
 
-1. **Responsive Design**: Mobile-first approach with breakpoints at 768px and 480px
-2. **No Scrolling Goal**: Content fits on one viewport when possible (on desktop and tablets)
-3. **QR-Code Friendly**: Designed to be accessed via QR codes - quick to load, easy to scan on mobile
-4. **Finnish Language**: All content is in Finnish
-5. **Professional Aesthetic**: Blue-purple gradient theme with clean typography
+```
+.container (max-width: 920px, centered)
+├── section.hero          — profile photo + name + tagline + CTA buttons
+├── main
+│   ├── div.intro         — "Kuka olen" bio block (left-bordered card)
+│   ├── section.section   — "Mitä osaan" skills (.skills-grid > .skill-card ×4)
+│   ├── section.section   — "Työkokemus" (.experience-item ×3)
+│   ├── section.section   — "Koulutus" (.education-list > .education-item ×3)
+│   └── section.section   — "Miksi juuri minut?" (.why-grid > .why-card ×4)
+└── footer                — CTA + contact links + footer buttons
+```
 
-## Content Structure
+## Styling
 
-The page follows this layout:
-- **Header**: Name, title, graduation date, contact links (LinkedIn, GitHub, phone, email)
-- **Intro**: Short bio (2-3 sentences about Andreas's background)
-- **Main Grid** (2 columns on desktop, 1 on mobile):
-  - Education (Metropolia, thesis info)
-  - Work Experience (5 positions, most recent first)
-  - Skills (3 categories: Testaus, Ohjelmointi, Muut)
-  - Special Skills (differentiators: user understanding, teamwork, maturity)
-- **Footer**: CTA and contact links
-
-## Styling Details
-
-- **Color Palette**:
-  - Primary gradient: `#667eea` to `#764ba2` (blue-purple)
-  - Header: `#2d3748` to `#4a5568` (dark gray gradient)
-  - Accent: `#667eea` (blue)
-  - Hover: `#90cdf4` (light blue)
-- **Grid Layout**: CSS Grid with 2 columns on desktop (`grid-template-columns: 1fr 1fr`)
-- **Responsive**: Uses `@media` queries for tablets (768px) and phones (480px)
-- **Hover Effects**: Links and skill tags have subtle transform/color transitions
+- **Brand color**: `#0078D4` (Microsoft blue) — hero gradient `#0078D4` → `#005a9e`
+- **Background**: `#f8fafc` for cards; `#f0f4f8` for page body
+- **Text**: `#1a202c` (dark), `#4a5568` (secondary), `#718096` (muted)
+- **Footer**: dark gradient `#1a202c` → `#2d3748`
+- **Breakpoints**: 768px (tablet, single-column grids) and 480px (phone, stacked buttons)
 
 ## Making Changes
 
-When updating this CV:
-
-1. **Personal Info**: Update header (`<header>`) and footer contact links
-2. **Content Sections**: Each section is a `.section` div with Font Awesome icon in `<h2>`
-3. **Skills**: Modify `.skill-tag` spans within `.skills-category` divs
-4. **Responsive Testing**: Test at 1200px+ (desktop), 768px (tablet), 480px (mobile)
-5. **Colors**: Search for hex codes to maintain consistent theming
+- **Personal info**: Update `.hero` section and `footer` contact links (email, phone, LinkedIn, GitHub)
+- **Skills**: Edit `ul` lists inside `.skill-card` divs; badges use `.badge` span
+- **Experience**: Each job is an `.experience-item`; the italic hint line uses `.learning`
+- **Education**: Each entry is an `.education-item` with `i` icon + `.edu-content`
+- **Why-me cards**: `.why-card` inside `.why-grid` (2-column on desktop, 1 on mobile)
+- **Profile photo**: replace `Kuvat/Andy_Pikku.jpg`; displayed at 150px circle in hero
+- **Colors**: search hex codes to maintain consistency; primary is always `#0078D4`
 
 ## Testing
 
-Open `index.html` directly in a browser (double-click or `file://` protocol). Test responsiveness by:
-- Resizing browser window
-- Using browser DevTools device emulation
-- Actual mobile device testing
-
-No local server required.
+Open `index.html` directly in a browser. Test at 1200px+ (desktop), 768px (tablet), 480px (phone) using DevTools device emulation. No server required.
