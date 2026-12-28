@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Single-page CV/landing page for Andreas Lang, an IT support specialist (IT-tukiasiantuntija) seeking a Service Desk / Helpdesk role in Helsinki. Built as a static HTML file, no build step required.
+Single-page CV/landing page (andynserveri.fi) for Andreas Lang, an ICT engineer seeking a junior software tester (ohjelmistotestaaja) or IT support (IT-tukihenkilö) role in the Helsinki area or remotely. Page content is in Finnish. Built as a static HTML file, no build step required.
 
 ## Architecture
 
@@ -12,6 +12,7 @@ Single-page CV/landing page for Andreas Lang, an IT support specialist (IT-tukia
 - **No build process**: Pure HTML/CSS, open directly in browser (`file://`)
 - **Assets**: `Kuvat/Andy_Pikku.jpg` — circular profile photo in the hero section
 - **External dependency**: Font Awesome 6.4.0 CDN for icons
+- **Separate page**: `portfolio/manual-testing-login.html` (and `.md`) — manual testing sample, not linked from `index.html`
 
 ## Page Structure
 
@@ -20,9 +21,10 @@ Single-page CV/landing page for Andreas Lang, an IT support specialist (IT-tukia
 ├── section.hero          — profile photo + name + tagline + CTA buttons
 ├── main
 │   ├── div.intro         — "Kuka olen" bio block (left-bordered card)
-│   ├── section.section   — "Mitä osaan" skills (.skills-grid > .skill-card ×4)
+│   ├── section.section   — "Mitä osaan" skills (.skills-grid > .skill-card ×3, testing card is .wide)
 │   ├── section.section   — "Työkokemus" (.experience-item ×3)
-│   ├── section.section   — "Koulutus" (.education-list > .education-item ×3)
+│   ├── section.section   — "Testausprojektit" (.project-grid > .project-card ×3)
+│   ├── section.section   — "Koulutus" (.education-list > .education-item ×2)
 │   └── section.section   — "Miksi juuri minut?" (.why-grid > .why-card ×4)
 └── footer                — CTA + contact links + footer buttons
 ```
@@ -37,13 +39,20 @@ Single-page CV/landing page for Andreas Lang, an IT support specialist (IT-tukia
 
 ## Making Changes
 
-- **Personal info**: Update `.hero` section and `footer` contact links (email, phone, LinkedIn, GitHub)
-- **Skills**: Edit `ul` lists inside `.skill-card` divs; badges use `.badge` span
+- **Personal info**: Update `.hero` section and `footer` contact links (email, LinkedIn, GitHub; no phone number is shown)
+- **Skills**: Edit `ul` lists inside `.skill-card` divs
 - **Experience**: Each job is an `.experience-item`; the italic hint line uses `.learning`
+- **Test projects**: Each project is a `.project-card` with an icon heading, a short `p` and a GitHub link
 - **Education**: Each entry is an `.education-item` with `i` icon + `.edu-content`
 - **Why-me cards**: `.why-card` inside `.why-grid` (2-column on desktop, 1 on mobile)
 - **Profile photo**: replace `Kuvat/Andy_Pikku.jpg`; displayed at 150px circle in hero
 - **Colors**: search hex codes to maintain consistency; primary is always `#0078D4`
+
+## Content Rules
+
+- Do not invent skills, numbers or experience
+- CGI Suomi Oy may be named as the employer, but never name the client or project
+- Spell the tool name `Xray`, not `X-ray`
 
 ## Testing
 

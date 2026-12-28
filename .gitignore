@@ -1,0 +1,6 @@
+# Claude Coden väliaikaistiedostot ja paikalliset asetukset
+tmpclaude-*-cwd
+.claude/settings.local.json
+
+# Vanhat varmuuskopiot (historia löytyy Gitistä)
+index_backup*.html

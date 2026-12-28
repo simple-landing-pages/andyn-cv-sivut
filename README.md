@@ -1,65 +1,42 @@
-# Andreas Lang - CV Landing Page
+# Andreas Lang – CV-sivu
 
-Modernit, yksisivuiset CV-kotisivut Junior QA Engineer -ammattilaiselle. Sivusto on optimoitu QR-koodiystävällisyyteen ja mobiililaitteille.
+Yksisivuinen CV-sivu osoitteessa [andynserveri.fi](https://andynserveri.fi). Andreas Lang on ICT-insinööri (AMK), joka hakee junioritason ohjelmistotestaajan tai IT-tukihenkilön tehtävää Helsingin seudulta tai etänä.
 
-## Ominaisuudet
+## Sivun sisältö
 
-- **Responsiivinen design**: Toimii saumattomasti mobiilissa, tabletissa ja työpöytänäytöllä
-- **QR-koodi-ystävällinen**: Kompakti, nopea ladata, helppo skannata
-- **Ei build-prosessia**: Puhdas HTML/CSS, ei riippuvuuksia
-- **Mobile-first**: Ensisijaisesti suunniteltu mobiililaitteille
-- **Ammattimaiset värit**: Sininen-violetti gradienttiteema
-- **Hover-efektit**: Hienovaraiset animaatiot linkeissä ja taitoissa
+1. **Hero**: kuva, nimi, titteli ja yhteydenottopainikkeet
+2. **Kuka olen**: lyhyt esittely
+3. **Mitä osaan**: ohjelmistotestaus, IT-tuki, työkalut ja menetelmät
+4. **Työkokemus**: CGI Suomi Oy, Kivinokan Kesäteatteri / Teatteri Tuli Ry, Helsingin kaupunki
+5. **Testausprojektit**: Sääseuranta, verkkokaupan testausharjoitus, Attend-testausportfolio
+6. **Koulutus**: Metropolia, Taitotalo
+7. **Miksi juuri minut?**
+8. **Yhteystiedot**: sähköposti, LinkedIn, GitHub
 
-## Teknologiat
+## Tekniikka
 
-- HTML5
-- CSS3 (inline styles)
-- [Font Awesome 6.4.0](https://fontawesome.com/) - Ikonit
+- HTML5 ja CSS3 samassa tiedostossa, ei build-vaihetta eikä JavaScriptiä
+- [Font Awesome 6.4.0](https://fontawesome.com/) -ikonit CDN:stä
 
 ## Käyttö
 
-1. **Avaa selaimessa**: Tuplaklikkaa `index.html`-tiedostoa tai avaa se suoraan selaimessa
-2. **Ei palvelinta tarvita**: Tiedosto toimii `file://`-protokollalla
-3. **Testaa responsiivisuus**:
-   - Muuta selaimen ikkunan kokoa
-   - Käytä DevTools device emulation -työkalua
-   - Testaa oikealla mobiililaitteella
+Avaa `index.html` selaimessa. Palvelinta ei tarvita.
 
-## Rakenne
+## Tiedostot
 
 ```
-├── index.html      # Pääsivusto (kaikki markup + CSS)
-├── CLAUDE.md       # Ohjeet Claude Code -työkalulle
+├── index.html      # Koko sivu (sisältö ja tyylit)
+├── Kuvat/          # Profiilikuva
+├── portfolio/      # Erillinen esimerkki manuaalisesta testauksesta (ei linkitetty etusivulta)
+├── CLAUDE.md       # Ohjeet Claude Codelle
 └── README.md       # Tämä tiedosto
 ```
 
 ## Responsiivisuus
 
-- **Desktop** (>768px): 2-sarakkeinen grid-layout
-- **Tablet** (480px-768px): 1-sarakkeinen layout, mukautetut fonttikoot
-- **Mobile** (<480px): Optimoitu pienille näytöille
-
-## Muokkaaminen
-
-### Yhteystiedot
-Päivitä `<header>`- ja `<footer>`-osioissa:
-- Nimi, titteli, valmistumispäivä
-- LinkedIn, GitHub, puhelin, sähköposti
-
-### Sisältö
-Jokaisella osiolla on oma `.section`-div:
-- **Koulutus**: `.education-item`
-- **Työkokemus**: `.experience-item`
-- **Taidot**: `.skill-tag` span-elementit
-- **Erikoisosaaminen**: `.special-item`
-
-### Värit
-Väripaletti löytyy CSS:stä:
-- Päägradietti: `#667eea` → `#764ba2`
-- Header: `#2d3748` → `#4a5568`
-- Aksenttiväri: `#667eea`
-- Hover: `#90cdf4`
+- **Yli 768 px**: kaksi saraketta
+- **Enintään 768 px**: yksi sarake
+- **Enintään 480 px**: pienemmät välit, painikkeet allekkain
 
 ## Lisenssi
 
